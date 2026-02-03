@@ -1,0 +1,40 @@
+{
+  "name": "erasmus-plus-portal",
+  "displayName": "Erasmus+ High School Experience",
+  "description": "Portal interactivo para el programa Erasmus+ de secundaria",
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#003399",
+  "lang": "es",
+  "categories": ["education", "travel"],
+  "shortcuts": [
+    {
+      "name": "Solicitar Erasmus+",
+      "short_name": "Solicitar",
+      "url": "/solicitud",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Calculadora de Becas",
+      "short_name": "Calculadora",
+      "url": "/herramientas",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
