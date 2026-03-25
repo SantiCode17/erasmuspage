@@ -1,8 +1,8 @@
 {
-  "name": "erasmus-plus-portal",
-  "displayName": "Erasmus+ High School Experience",
-  "description": "Portal interactivo para el programa Erasmus+ de secundaria",
-  "version": "1.0.0",
+  "name": "Erasmus+ High School Experience",
+  "short_name": "Erasmus+",
+  "description": "Programa Erasmus+ de movilidad estudiantil y docente: destinos europeos, Job Shadowing, movilidades en grupo y recursos educativos internacionales.",
+  "version": "2.0.0",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -31,9 +31,15 @@
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Calculadora de Becas",
-      "short_name": "Calculadora",
-      "url": "/herramientas",
+      "name": "Job Shadowing Docentes",
+      "short_name": "Job Shadowing",
+      "url": "/job-shadowing",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Destinos Erasmus+",
+      "short_name": "Destinos",
+      "url": "/destinos",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }
   ]

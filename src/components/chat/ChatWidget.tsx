@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X, Send, Minimize2, Bot, User } from 'lucide-react';
+import { X, Send, Minimize2, Bot, User } from 'lucide-react';
 
 interface Message {
   id: string;

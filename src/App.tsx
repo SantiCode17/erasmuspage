@@ -17,6 +17,9 @@ import Blog from './pages/Blog';
 import ParentsZone from './pages/ParentsZone';
 import Resources from './pages/Resources';
 import Application from './pages/Application';
+import JobShadowing from './pages/JobShadowing';
+import ProjectKA122 from './pages/ProjectKA122';
+import ProjectKA121 from './pages/ProjectKA121';
 import NotFound from './pages/NotFound';
 
 // Store
@@ -50,10 +53,13 @@ function App() {
           <Route path="mi-pasaporte" element={<DigitalPassport />} />
           <Route path="herramientas" element={<Tools />} />
           <Route path="profesores" element={<TeacherCorner />} />
+          <Route path="job-shadowing" element={<JobShadowing />} />
           <Route path="blog" element={<Blog />} />
           <Route path="zona-padres" element={<ParentsZone />} />
           <Route path="recursos" element={<Resources />} />
           <Route path="solicitud" element={<Application />} />
+          <Route path="proyecto-ka122" element={<ProjectKA122 />} />
+          <Route path="proyecto-ka121" element={<ProjectKA121 />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

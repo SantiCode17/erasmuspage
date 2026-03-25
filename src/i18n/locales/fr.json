@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "ka122": "KA122 Democralfa",
+    "ka121": "KA121 2026",
+    "info": "Information",
+    "studentGuide": "Guide Étudiant",
+    "destinations": "Destinations",
+    "experiences": "Expériences",
+    "resources": "Ressources",
+    "tools": "Outils",
+    "blog": "Blog",
+    "faq": "FAQ et Documents",
+    "parents": "Espace Parents",
+    "teachers": "Enseignants",
+    "teacherPanel": "Panneau Enseignant",
+    "jobShadowing": "Job Shadowing",
+    "apply": "Postulez maintenant !"
+  },
+  "hero": {
+    "badge": "Programme Erasmus+ Actif",
+    "title1": "Erasmus+ IES",
+    "title2": "Enrique Tierno Galván",
+    "subtitle": "Moncada · Valence · Erasmus+ SCH",
+    "description": "Portail officiel du programme Erasmus+ de l'IES Enrique Tierno Galván de Moncada. Mobilités d'élèves, Job Shadowing enseignant et projets de coopération européenne.",
+    "viewMobilities": "Voir les mobilités",
+    "watchVideo": "Voir la vidéo"
+  },
+  "projects": {
+    "ka122Title": "Projet KA122-SCH",
+    "ka122Name": "Democralfa 2025/2026",
+    "ka122Desc": "Projet de mobilité scolaire axé sur la participation démocratique, la citoyenneté active et la coexistence interculturelle dans le cadre européen.",
+    "ka121Title": "Projet KA121",
+    "ka121Name": "Accréditation 2026",
+    "ka121Desc": "Accréditation Erasmus+ de l'IES Enrique Tierno Galván permettant des mobilités continues et planifiées dans le cadre européen."
+  },
+  "common": {
+    "days": "jours",
+    "participants": "participants",
+    "duration": "Durée",
+    "destination": "Destination",
+    "viewMore": "Voir plus",
+    "download": "Télécharger",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "search": "Rechercher",
+    "loading": "Chargement...",
+    "noResults": "Aucun résultat",
+    "back": "Retour"
+  },
+  "footer": {
+    "fundedBy": "Cofinancé par le programme Erasmus+ de l'Union européenne",
+    "moreInfo": "Plus d'informations",
+    "rights": "Tous droits réservés"
+  },
+  "teacher": {
+    "title": "Espace Enseignants",
+    "subtitle": "Panneau de gestion du portail Erasmus+",
+    "loginTitle": "Accès au panneau",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "login": "Se connecter",
+    "logout": "Se déconnecter",
+    "wrongCredentials": "Identifiants incorrects",
+    "welcome": "Bienvenue",
+    "manageMobilities": "Gérer les mobilités",
+    "manageBlog": "Gérer le blog",
+    "manageDocs": "Gérer les documents",
+    "siteSettings": "Paramètres du portail"
+  }
+}

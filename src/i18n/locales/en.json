@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "ka122": "KA122 Democralfa",
+    "ka121": "KA121 2026",
+    "info": "Information",
+    "studentGuide": "Student Guide",
+    "destinations": "Destinations",
+    "experiences": "Experiences",
+    "resources": "Resources",
+    "tools": "Tools",
+    "blog": "Blog",
+    "faq": "FAQ & Documents",
+    "parents": "Parents Zone",
+    "teachers": "Teachers",
+    "teacherPanel": "Teacher Panel",
+    "jobShadowing": "Job Shadowing",
+    "apply": "Apply Now!"
+  },
+  "hero": {
+    "badge": "Erasmus+ Programme Active",
+    "title1": "Erasmus+ IES",
+    "title2": "Enrique Tierno Galván",
+    "subtitle": "Moncada · Valencia · Erasmus+ SCH",
+    "description": "Official Erasmus+ portal of IES Enrique Tierno Galván, Moncada. Student mobilities, teacher Job Shadowing and European cooperation projects.",
+    "viewMobilities": "View Mobilities",
+    "watchVideo": "Watch Video"
+  },
+  "projects": {
+    "ka122Title": "KA122-SCH Project",
+    "ka122Name": "Democralfa 2025/2026",
+    "ka122Desc": "School mobility project focused on democratic participation, active citizenship and intercultural coexistence within the European framework.",
+    "ka121Title": "KA121 Project",
+    "ka121Name": "Accreditation 2026",
+    "ka121Desc": "Erasmus+ accreditation of IES Enrique Tierno Galván enabling continuous and planned mobilities within the European framework."
+  },
+  "common": {
+    "days": "days",
+    "participants": "participants",
+    "duration": "Duration",
+    "destination": "Destination",
+    "viewMore": "View more",
+    "download": "Download",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "loading": "Loading...",
+    "noResults": "No results",
+    "back": "Back"
+  },
+  "footer": {
+    "fundedBy": "Co-funded by the Erasmus+ programme of the European Union",
+    "moreInfo": "More information",
+    "rights": "All rights reserved"
+  },
+  "teacher": {
+    "title": "Teacher's Corner",
+    "subtitle": "Erasmus+ portal management panel",
+    "loginTitle": "Panel access",
+    "username": "Username",
+    "password": "Password",
+    "login": "Log in",
+    "logout": "Log out",
+    "wrongCredentials": "Incorrect credentials",
+    "welcome": "Welcome",
+    "manageMobilities": "Manage Mobilities",
+    "manageBlog": "Manage Blog",
+    "manageDocs": "Manage Documents",
+    "siteSettings": "Portal Settings"
+  }
+}

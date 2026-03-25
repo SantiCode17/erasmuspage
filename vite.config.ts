@@ -4,6 +4,7 @@ import path from 'path';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  base: '/erasmuspage/',
   plugins: [react()],
   resolve: {
     alias: {
@@ -28,14 +29,12 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'three': ['three', '@react-three/fiber', '@react-three/drei'],
-          'gsap': ['gsap'],
           'vendor': ['react', 'react-dom', 'react-router-dom'],
         },
       },
     },
   },
   optimizeDeps: {
-    include: ['three', '@react-three/fiber', '@react-three/drei', 'gsap'],
+    include: ['gsap'],
   },
 });

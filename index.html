@@ -3,23 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Erasmus+ High School Experience - Descubre Europa, vive una experiencia única de intercambio estudiantil" />
-    <meta name="keywords" content="Erasmus+, intercambio, estudiantes, Europa, movilidad, educación" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    
+    <title>Erasmus+ SCH · IES Enrique Tierno Galván · Moncada</title>
+    <meta name="description" content="Portal Erasmus+ del IES Enrique Tierno Galván de Moncada (Valencia). Proyectos KA122-SCH Democralfa 2025/2026, KA121 2026. Movilidades de alumnado y Job Shadowing docente." />
+    <meta name="author" content="IES Enrique Tierno Galván – Coordinación Erasmus+" />
     <meta name="theme-color" content="#003399" />
     
-    <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Erasmus+ High School Experience" />
-    <meta property="og:description" content="Descubre Europa. Vive Erasmus+. Tu aventura internacional comienza aquí." />
-    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:title" content="Erasmus+ SCH · IES Enrique Tierno Galván" />
+    <meta property="og:description" content="Portal del programa Erasmus+ del IES Enrique Tierno Galván de Moncada." />
+    <meta property="og:image" content="/media/grecia/logo-movilidad-grecia.png" />
     
-    <!-- Google Fonts -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "IES Enrique Tierno Galván",
+      "address": { "@type": "PostalAddress", "streetAddress": "Carrer Colón, 22", "addressLocality": "Moncada", "postalCode": "46113", "addressRegion": "Valencia", "addressCountry": "ES" },
+      "telephone": "+34 961 390 711"
+    }
+    </script>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
-    <title>Erasmus+ High School Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- SPA redirect handler for GitHub Pages -->
+    <script>
+      (function(){
+        var redirect = sessionStorage.redirect;
+        delete sessionStorage.redirect;
+        if (redirect && redirect !== location.href) {
+          history.replaceState(null, null, redirect);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

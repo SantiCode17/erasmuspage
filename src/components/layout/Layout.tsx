@@ -3,14 +3,14 @@ import { motion } from 'framer-motion';
 import Header from './Header';
 import Footer from './Footer';
 import ChatWidget from '../chat/ChatWidget';
-import CustomCursor from '../ui/CustomCursor';
 import SkipLink from '../ui/SkipLink';
+import ScrollToTop from '../ui/ScrollToTop';
 
 const Layout = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <ScrollToTop />
       <SkipLink />
-      <CustomCursor />
       <Header />
       
       <motion.main

@@ -42,8 +42,8 @@ const benefits = [
 
 const WhyErasmus = () => {
   return (
-    <section className="py-20 bg-white dark:bg-dark-card">
-      <div className="container mx-auto px-4 lg:px-8">
+    <section className="py-12 sm:py-20 bg-white dark:bg-dark-card">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -59,13 +59,13 @@ const WhyErasmus = () => {
             <span className="gradient-text">transforma vidas</span>
           </h2>
           <p className="text-text-secondary dark:text-gray-400 max-w-2xl mx-auto text-lg">
-            Más de 10 millones de europeos ya han participado en Erasmus+. 
-            Descubre por qué es una de las mejores decisiones que puedes tomar.
+            El programa Erasmus+ lleva décadas transformando la educación en Europa.
+            Descubre por qué participar es una de las mejores decisiones que puedes tomar.
           </p>
         </motion.div>
 
         {/* Benefits Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
           {benefits.map((benefit, index) => (
             <motion.div
               key={benefit.title}
@@ -98,26 +98,29 @@ const WhyErasmus = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 p-8 rounded-bento bg-gradient-eu text-white"
+          className="mt-12 sm:mt-16 p-5 sm:p-8 rounded-bento bg-gradient-eu text-white"
         >
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold mb-2">10M+</div>
-              <div className="text-white/80">Participantes desde 1987</div>
+              <div className="text-2xl sm:text-4xl font-bold mb-1 sm:mb-2">10M+</div>
+              <div className="text-white/80 text-xs sm:text-base">Participantes desde 1987</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">33</div>
-              <div className="text-white/80">Países participantes</div>
+              <div className="text-2xl sm:text-4xl font-bold mb-1 sm:mb-2">33</div>
+              <div className="text-white/80 text-xs sm:text-base">Países participantes</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">€26B</div>
-              <div className="text-white/80">Presupuesto 2021-2027</div>
+              <div className="text-2xl sm:text-4xl font-bold mb-1 sm:mb-2">€26B</div>
+              <div className="text-white/80 text-xs sm:text-base">Presupuesto 2021-2027</div>
             </div>
             <div>
-              <div className="text-4xl font-bold mb-2">98%</div>
-              <div className="text-white/80">Recomendarían Erasmus+</div>
+              <div className="text-2xl sm:text-4xl font-bold mb-1 sm:mb-2">98%</div>
+              <div className="text-white/80 text-xs sm:text-base">Recomendarían Erasmus+</div>
             </div>
           </div>
+          <p className="text-white/50 text-xs text-center mt-4">
+            Fuente: Comisión Europea — erasmus-plus.ec.europa.eu
+          </p>
         </motion.div>
       </div>
     </section>

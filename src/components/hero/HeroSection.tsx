@@ -1,245 +1,130 @@
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Play, Users, Globe2, Award, Calendar } from 'lucide-react';
-import InteractiveGlobe, { destinations } from './InteractiveGlobe';
-
-interface DestinationModalData {
-  name: string;
-  country: string;
-  projects: number;
-}
-
-const stats = [
-  { icon: Users, value: '2,500+', label: 'Estudiantes en movilidad' },
-  { icon: Globe2, value: '35', label: 'Países destino' },
-  { icon: Award, value: '98%', label: 'Satisfacción' },
-  { icon: Calendar, value: '15', label: 'Años de experiencia' },
-];
+import { ArrowRight, Play, MapPin, GraduationCap } from 'lucide-react';
+import { useCMSStore } from '@/store/cmsStore';
+import InteractiveGlobe from './InteractiveGlobe';
 
 const HeroSection = () => {
-  const [selectedDestination, setSelectedDestination] = useState<DestinationModalData | null>(null);
   const [showVideoModal, setShowVideoModal] = useState(false);
-
-  const handleDestinationClick = (dest: DestinationModalData) => {
-    setSelectedDestination(dest);
-  };
+  const settings = useCMSStore(s => s.settings);
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-light-bg via-white to-light-bg dark:from-dark-bg dark:via-dark-card dark:to-dark-bg" />
-      
-      {/* Animated background shapes */}
+
+      {/* Subtle background accents */}
       <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute -top-1/4 -right-1/4 w-1/2 h-1/2 rounded-full bg-gradient-to-br from-eu-blue/10 to-transparent blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 90, 0],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        />
-        <motion.div
-          className="absolute -bottom-1/4 -left-1/4 w-1/2 h-1/2 rounded-full bg-gradient-to-tr from-eu-yellow/10 to-transparent blur-3xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            rotate: [90, 0, 90],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        />
+        <div className="absolute -top-1/4 -right-1/4 w-1/2 h-1/2 rounded-full bg-gradient-to-br from-eu-blue/10 to-transparent blur-3xl animate-pulse" />
+        <div className="absolute -bottom-1/4 -left-1/4 w-1/2 h-1/2 rounded-full bg-gradient-to-tr from-eu-yellow/10 to-transparent blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
       </div>
 
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[calc(100vh-80px)] pt-24">
-          {/* Left Column - Text Content */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 items-center min-h-[calc(100vh-80px)] pt-20 sm:pt-24 pb-12 sm:pb-16">
+          {/* Left Column - Text */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.6 }}
             className="text-center lg:text-left"
           >
-            {/* Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-eu-blue/10 dark:bg-neon-green/10 text-eu-blue dark:text-neon-green text-sm font-medium mb-6"
+              transition={{ delay: 0.2 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-eu-blue/10 dark:bg-neon-green/10 text-eu-blue dark:text-neon-green text-sm font-medium mb-4"
             >
               <span className="w-2 h-2 rounded-full bg-current animate-pulse" />
-              Convocatoria 2025-2026 Abierta
+              {settings.erasmusCode} · Programa Activo
             </motion.div>
 
-            {/* Headline */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-h1-mobile md:text-h1-desktop font-black mb-6"
+              transition={{ delay: 0.3 }}
+              className="text-h1-mobile md:text-h1-desktop font-black mb-4"
             >
               <span className="gradient-text">Descubre Europa.</span>
               <br />
-              <span className="text-text-primary dark:text-white">
-                Vive Erasmus+
-              </span>
+              <span className="text-text-primary dark:text-white">Vive Erasmus+</span>
             </motion.h1>
 
-            {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="text-lg md:text-xl text-text-secondary dark:text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0"
-            >
-              Más que un viaje, una experiencia que transformará tu vida. 
-              Sumérgete en nuevas culturas, haz amigos de toda Europa y 
-              crece como persona.
-            </motion.p>
-
-            {/* CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              transition={{ delay: 0.35 }}
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 justify-center lg:justify-start mb-4"
             >
-              <Link to="/solicitud" className="btn-primary group">
-                Solicita tu Plaza
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              
-              <button
-                onClick={() => setShowVideoModal(true)}
-                className="btn-secondary group"
-              >
-                <Play className="w-5 h-5 mr-2" />
-                Ver Video
-              </button>
+              <span className="inline-flex items-center gap-1.5 text-sm text-text-secondary dark:text-gray-400">
+                <GraduationCap className="w-4 h-4" />
+                {settings.instituteName}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-sm text-text-secondary dark:text-gray-400">
+                <MapPin className="w-4 h-4" />
+                {settings.city}, Valencia
+              </span>
             </motion.div>
 
-            {/* Stats */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 pt-12 border-t border-gray-200 dark:border-gray-700"
+              transition={{ delay: 0.4 }}
+              className="text-lg md:text-xl text-text-secondary dark:text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0"
             >
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.9 + index * 0.1 }}
-                  className="text-center"
-                >
-                  <stat.icon className="w-6 h-6 mx-auto mb-2 text-eu-blue dark:text-neon-green" />
-                  <div className="text-2xl md:text-3xl font-bold text-text-primary dark:text-white">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm text-text-secondary dark:text-gray-400">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
+              {settings.heroDescription}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
+            >
+              <Link to="/proyecto-ka122" className="btn-primary group text-center">
+                Proyecto Democralfa
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform inline" />
+              </Link>
+
+              <button
+                onClick={() => setShowVideoModal(true)}
+                className="btn-secondary group text-center"
+              >
+                <Play className="w-5 h-5 mr-2 inline" />
+                Ver Vídeo de Grecia
+              </button>
             </motion.div>
           </motion.div>
 
-          {/* Right Column - 3D Globe */}
+          {/* Right Column — 3D Globe */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="relative h-[500px] lg:h-[600px]"
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="relative h-[280px] sm:h-[350px] md:h-[400px] lg:h-[480px]"
           >
-            <InteractiveGlobe
-              className="w-full h-full"
-              onDestinationClick={handleDestinationClick}
-            />
-            
-            {/* Globe instruction */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2 }}
-              className="absolute bottom-4 left-1/2 -translate-x-1/2 text-center"
-            >
-              <p className="text-sm text-text-secondary dark:text-gray-400">
-                🖱️ Arrastra para explorar • Click en ciudades para ver proyectos
-              </p>
-            </motion.div>
+            <Suspense fallback={
+              <div className="w-full h-full flex items-center justify-center">
+                <div className="w-32 h-32 rounded-full border-4 border-eu-blue/20 border-t-eu-blue animate-spin" />
+              </div>
+            }>
+              <InteractiveGlobe className="w-full h-full" />
+            </Suspense>
           </motion.div>
         </div>
       </div>
-
-      {/* Destination Modal */}
-      {selectedDestination && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
-          onClick={() => setSelectedDestination(null)}
-        >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.9, opacity: 0 }}
-            className="bg-white dark:bg-dark-card rounded-bento p-8 max-w-md w-full shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-full bg-eu-blue/10 dark:bg-neon-green/10 flex items-center justify-center mx-auto mb-4">
-                <Globe2 className="w-8 h-8 text-eu-blue dark:text-neon-green" />
-              </div>
-              <h3 className="text-2xl font-bold text-text-primary dark:text-white mb-2">
-                {selectedDestination.name}
-              </h3>
-              <p className="text-text-secondary dark:text-gray-400 mb-4">
-                {selectedDestination.country}
-              </p>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-eu-yellow/20 text-eu-blue dark:text-eu-yellow font-medium mb-6">
-                {selectedDestination.projects} proyectos disponibles
-              </div>
-              <div className="flex gap-4">
-                <Link
-                  to={`/destinos?ciudad=${selectedDestination.name}`}
-                  className="flex-1 btn-primary"
-                >
-                  Ver Proyectos
-                </Link>
-                <button
-                  onClick={() => setSelectedDestination(null)}
-                  className="flex-1 btn-secondary"
-                >
-                  Cerrar
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
 
       {/* Video Modal */}
       {showVideoModal && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
           onClick={() => setShowVideoModal(false)}
         >
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.9, opacity: 0 }}
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
             className="relative w-full max-w-4xl aspect-video bg-black rounded-bento overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
@@ -249,12 +134,13 @@ const HeroSection = () => {
             >
               ✕
             </button>
-            <iframe
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
-              title="Video Erasmus+"
-              className="w-full h-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
+            <video
+              src="/media/grecia/erasmus-grecia-movilidad.mp4"
+              title="Movilidad Erasmus+ en Grecia"
+              className="w-full h-full object-contain"
+              controls
+              autoPlay
+              playsInline
             />
           </motion.div>
         </motion.div>
@@ -264,7 +150,7 @@ const HeroSection = () => {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.5 }}
+        transition={{ delay: 1.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
         <motion.div

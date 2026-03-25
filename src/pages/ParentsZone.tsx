@@ -33,11 +33,11 @@ const ParentsZone = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="pt-24 min-h-screen"
+      className="pt-20 sm:pt-24 min-h-screen"
     >
       {/* Hero Section */}
       <section className="py-16 bg-gradient-to-br from-eu-blue/5 to-eu-gold/5">
-        <div className="container mx-auto px-4 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -70,7 +70,7 @@ const ParentsZone = () => {
 
       {/* Safety Section */}
       <section className="py-16">
-        <div className="container mx-auto px-4 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -114,7 +114,7 @@ const ParentsZone = () => {
 
       {/* What's Included */}
       <section className="py-16 bg-gray-50 dark:bg-gray-900/50">
-        <div className="container mx-auto px-4 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.h2
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -156,7 +156,7 @@ const ParentsZone = () => {
 
       {/* FAQ Section */}
       <section className="py-16">
-        <div className="container mx-auto px-4 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -197,7 +197,7 @@ const ParentsZone = () => {
 
       {/* Contact CTA */}
       <section className="py-16 bg-gradient-to-br from-eu-blue to-eu-blue-dark text-white">
-        <div className="container mx-auto px-4 lg:px-8 text-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

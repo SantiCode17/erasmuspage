@@ -120,7 +120,7 @@ body.dark {
   
   /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center px-8 py-4 font-semibold text-white rounded-button transition-all duration-300;
+    @apply inline-flex items-center justify-center px-5 py-3 sm:px-8 sm:py-4 font-semibold text-white rounded-button transition-all duration-300 text-sm sm:text-base;
     background: linear-gradient(135deg, #0066CC 0%, #003399 100%);
     box-shadow: 0 4px 12px rgba(0, 51, 153, 0.3);
   }
@@ -131,7 +131,7 @@ body.dark {
   }
   
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-8 py-4 font-semibold rounded-button transition-all duration-300;
+    @apply inline-flex items-center justify-center px-5 py-3 sm:px-8 sm:py-4 font-semibold rounded-button transition-all duration-300 text-sm sm:text-base;
     background: transparent;
     border: 2px solid #0066CC;
     color: #0066CC;

@@ -2,36 +2,11 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   FileText, Download, Search, Folder, ChevronDown, 
-  ExternalLink, Book, Video, Headphones, Link2
+  ExternalLink, Book, Link2
 } from 'lucide-react';
+import { useCMSStore } from '@/store/cmsStore';
 
-const documents = [
-  {
-    category: 'Formularios',
-    items: [
-      { name: 'Formulario de solicitud', type: 'PDF', size: '245 KB', icon: FileText },
-      { name: 'Autorización parental', type: 'PDF', size: '128 KB', icon: FileText },
-      { name: 'Ficha médica', type: 'PDF', size: '156 KB', icon: FileText },
-      { name: 'Contrato de aprendizaje', type: 'PDF', size: '312 KB', icon: FileText }
-    ]
-  },
-  {
-    category: 'Guías',
-    items: [
-      { name: 'Guía del estudiante Erasmus+', type: 'PDF', size: '2.4 MB', icon: Book },
-      { name: 'Manual de supervivencia', type: 'PDF', size: '1.8 MB', icon: Book },
-      { name: 'Guía para familias', type: 'PDF', size: '980 KB', icon: Book }
-    ]
-  },
-  {
-    category: 'Multimedia',
-    items: [
-      { name: 'Vídeo promocional Erasmus+', type: 'MP4', size: '45 MB', icon: Video },
-      { name: 'Podcast: Experiencias reales', type: 'MP3', size: '32 MB', icon: Headphones },
-      { name: 'Presentación informativa', type: 'PPTX', size: '5.2 MB', icon: FileText }
-    ]
-  }
-];
+
 
 const faqs = [
   {
@@ -78,6 +53,15 @@ const links = [
 const Resources = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const cmsDocuments = useCMSStore((s) => s.documents).filter((d) => d.visible);
+
+  // Group documents by category dynamically
+  const documentsByCategory = cmsDocuments.reduce<Record<string, typeof cmsDocuments>>((acc, doc) => {
+    const cat = doc.category || 'General';
+    if (!acc[cat]) acc[cat] = [];
+    acc[cat].push(doc);
+    return acc;
+  }, {});
 
   const filteredFaqs = faqs.filter(faq =>
     faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -89,10 +73,10 @@ const Resources = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="pt-24 min-h-screen"
+      className="pt-20 sm:pt-24 min-h-screen"
     >
-      <section className="py-16">
-        <div className="container mx-auto px-4 lg:px-8">
+      <section className="py-10 sm:py-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -134,18 +118,21 @@ const Resources = () => {
               </h2>
 
               <div className="space-y-6">
-                {documents.map((category) => (
-                  <div key={category.category} className="bg-white dark:bg-gray-900 rounded-bento p-6 shadow-bento">
-                    <h3 className="font-bold mb-4 text-text-secondary">{category.category}</h3>
+                {Object.entries(documentsByCategory).map(([category, docs]) => (
+                  <div key={category} className="bg-white dark:bg-gray-900 rounded-bento p-6 shadow-bento">
+                    <h3 className="font-bold mb-4 text-text-secondary">{category}</h3>
                     <div className="space-y-3">
-                      {category.items.map((doc) => (
+                      {docs.map((doc) => (
                         <a
-                          key={doc.name}
-                          href="#"
+                          key={doc.id}
+                          href={doc.href}
+                          download={doc.type !== 'MP4'}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors group"
                         >
                           <div className="flex items-center gap-3">
-                            <doc.icon className="w-5 h-5 text-eu-blue" />
+                            <FileText className="w-5 h-5 text-eu-blue" />
                             <div>
                               <p className="font-medium text-sm">{doc.name}</p>
                               <p className="text-xs text-text-secondary">{doc.type} • {doc.size}</p>
@@ -157,6 +144,13 @@ const Resources = () => {
                     </div>
                   </div>
                 ))}
+
+                {Object.keys(documentsByCategory).length === 0 && (
+                  <div className="bg-white dark:bg-gray-900 rounded-bento p-6 shadow-bento text-center text-text-secondary">
+                    <Folder className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                    <p className="text-sm">No hay documentos disponibles aún.</p>
+                  </div>
+                )}
 
                 {/* External Links */}
                 <div className="bg-white dark:bg-gray-900 rounded-bento p-6 shadow-bento">
