@@ -1,144 +1,113 @@
-# 🌍 Erasmus+ High School Experience
+# Erasmus+ High School Experience
 
-Portal web interactivo para el programa Erasmus+ orientado a estudiantes de secundaria. Diseñado con un enfoque "WOW" para cautivar a la Generación Z.
+An interactive web portal for the Erasmus+ programme aimed at secondary-school students, designed with a high-impact "WOW" feel to engage Generation Z visitors.
 
-![Erasmus+](https://erasmus-plus.ec.europa.eu/sites/default/files/2021-09/erasmus-plus-logo-2021.png)
+![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-build-646cff?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?logo=tailwindcss&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
 
-## ✨ Características
+## Overview
 
-### 🎨 Diseño Moderno
-- **Bento UI** - Interfaz estilo Apple con tarjetas interactivas
-- **Modo oscuro/claro** - Detección automática de preferencias del sistema
-- **Animaciones fluidas** - Powered by Framer Motion y GSAP
-- **Responsive** - Diseño mobile-first
+A single-page React application that presents the Erasmus+ programme to high-school students, their teachers and their families. It combines a 3D globe of European destinations, a grant calculator, a multi-step application form and a gamified "digital passport" of achievements. Designed mobile-first with a Bento UI layout, light/dark mode and accessible navigation.
 
-### 🌐 Experiencia Interactiva
-- **Globo 3D** - Visualización interactiva de destinos europeos con Three.js
-- **Calculadora de becas** - Cálculo en tiempo real según destino y duración
-- **Pasaporte Digital** - Sistema de gamificación con insignias y XP
-- **ErasmusAI Chat** - Chatbot asistente para resolver dudas
+## Tech Stack
 
-### 📱 Secciones Principales
-- 🏠 **Home** - Hero impactante con estadísticas animadas
-- 📚 **Guía del Estudiante** - Timeline interactivo del proceso
-- 🗺️ **Destinos** - Catálogo de países con filtros
-- 💬 **Experiencias** - Social wall con testimonios
-- 🛠️ **Herramientas** - Calculadora y comparadores
-- 👨‍🏫 **Rincón del Profesor** - Dashboard para coordinadores
-- 👪 **Zona de Padres** - Información para familias
-- 📝 **Solicitud** - Formulario multi-paso
+**Frontend**
+- React 18 + TypeScript
+- Vite (build tool)
+- Tailwind CSS 3.4 (utility-first styling)
+- Three.js + React Three Fiber (interactive 3D globe)
+- Framer Motion + GSAP (animations)
+- Zustand (state management)
+- React Router v6 (SPA navigation)
+- React Hook Form + Zod (form validation)
+- Lucide React (icons)
 
-## 🚀 Tecnologías
+## Features
 
-- **React 18** + TypeScript
-- **Vite** - Build tool ultrarrápido
-- **Tailwind CSS 3.4** - Utility-first CSS
-- **Three.js** + React Three Fiber - 3D graphics
-- **Framer Motion** - Animaciones declarativas
-- **GSAP** - Animaciones avanzadas
-- **Zustand** - State management ligero
-- **React Router v6** - Navegación SPA
-- **React Hook Form** + Zod - Formularios validados
-- **Lucide React** - Iconos modernos
+- **Bento UI** layout with interactive cards and dark/light mode
+- **3D interactive globe** of European destinations (Three.js)
+- **Grant calculator** that updates in real time based on country and duration
+- **Digital passport** with badges and XP — gamified onboarding
+- **ErasmusAI chat widget** to answer student questions
+- Dedicated sections for students, teachers and families
+- Multi-step application form with validation
+- PWA-ready with offline support
+- WCAG 2.1 AA accessibility (skip links, focus rings, alt text)
+- Internationalisation scaffolding for ES / EN / FR
 
-## 📦 Instalación
+## Getting Started
+
+### Prerequisites
+
+- Node.js ≥ 18
+- npm ≥ 9
+
+### Installation
 
 ```bash
-# Clonar repositorio
-git clone https://github.com/tu-instituto/erasmus-portal.git
-cd erasmus-portal
-
-# Instalar dependencias
+git clone https://github.com/SantiCode17/erasmuspage.git
+cd erasmuspage
 npm install
-
-# Iniciar desarrollo
-npm run dev
-
-# Build producción
-npm run build
 ```
 
-## 🎯 Scripts Disponibles
+### Usage
 
-| Comando | Descripción |
-|---------|-------------|
-| `npm run dev` | Servidor de desarrollo (localhost:5173) |
-| `npm run build` | Build de producción |
-| `npm run preview` | Preview del build |
-| `npm run lint` | Ejecutar ESLint |
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server on `localhost:5173` |
+| `npm run build` | Build the production bundle |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
 
-## 📁 Estructura del Proyecto
+## Project Structure
 
 ```
 src/
 ├── components/
-│   ├── bento/          # Componentes Bento UI
-│   ├── chat/           # Widget de chat AI
-│   ├── hero/           # Hero section + 3D Globe
+│   ├── bento/          # Bento UI cards
+│   ├── chat/           # ErasmusAI chat widget
+│   ├── hero/           # Hero section + 3D globe
 │   ├── layout/         # Header, Footer, Layout
-│   ├── sections/       # Secciones reutilizables
-│   └── ui/             # Componentes UI base
-├── pages/              # Páginas de la aplicación
-├── store/              # Estado global (Zustand)
-├── styles/             # CSS global y variables
-└── types/              # Tipos TypeScript
+│   ├── sections/       # Reusable page sections
+│   └── ui/             # Base UI primitives
+├── pages/              # Application pages
+├── store/              # Zustand stores
+├── styles/             # Global CSS and design tokens
+└── types/              # TypeScript types
 ```
 
-## 🎨 Sistema de Diseño
+### Design tokens
 
-### Colores
-- **EU Blue**: `#003399` - Color principal oficial EU
-- **EU Gold**: `#FFCC00` - Acento dorado EU
-- **Neon Pink**: `#FF006E` - Gen Z accent
-- **Neon Green**: `#39FF14` - Success/gamificación
-- **Neon Cyan**: `#00D9FF` - Info/links
+| Token | Hex |
+| --- | --- |
+| EU Blue | `#003399` |
+| EU Gold | `#FFCC00` |
+| Neon Pink | `#FF006E` |
+| Neon Green | `#39FF14` |
+| Neon Cyan | `#00D9FF` |
 
-### Tipografía
-- **Headings**: Space Grotesk (variable, bold)
-- **Body**: Inter (variable, legible)
+Typography: Space Grotesk (headings) · Inter (body).
 
-## ♿ Accesibilidad
+## Acknowledgements
 
-- WCAG 2.1 AA compliant
-- Skip links para navegación por teclado
-- Contraste de colores verificado
-- Alt text en todas las imágenes
-- Focus visible en elementos interactivos
+- [European Commission — Erasmus+](https://erasmus-plus.ec.europa.eu/)
+- [SEPIE](https://www.sepie.es/) — Spanish Service for the Internationalisation of Education
+- All the students who shared their experience reports
 
-## 🌍 Internacionalización
+## License
 
-Preparado para i18n con soporte inicial para:
-- 🇪🇸 Español (default)
-- 🇬🇧 English
-- 🇫🇷 Français
+Released under the [MIT License](LICENSE).
 
-## 📱 PWA Ready
+## Author
 
-- Service Worker para offline
-- Manifest.json configurado
-- Instalable en dispositivos móviles
-
-## 🤝 Contribuir
-
-1. Fork el proyecto
-2. Crea tu feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la branch (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
-
-## 🙏 Agradecimientos
-
-- [Comisión Europea - Erasmus+](https://erasmus-plus.ec.europa.eu/)
-- [SEPIE](https://www.sepie.es/) - Servicio Español para la Internacionalización de la Educación
-- Todos los estudiantes que compartieron sus experiencias
+**Santiago Sánchez March** — [GitHub](https://github.com/SantiCode17) · [LinkedIn](https://www.linkedin.com/in/santiago-s%C3%A1nchez-march/)
 
 ---
 
 <p align="center">
-  <strong>🇪🇺 Cofinanciado por la Unión Europea</strong><br>
-  <em>Las opiniones expresadas son responsabilidad exclusiva del autor y no reflejan necesariamente los puntos de vista de la Unión Europea.</em>
+  <strong>Co-funded by the European Union</strong><br>
+  <em>Views and opinions expressed are those of the author only and do not necessarily reflect those of the European Union.</em>
 </p>
